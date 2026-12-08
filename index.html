@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoAtlas | Geography Map Learning Website</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">G</span>
+        <span>
+          GeoAtlas
+          <span class="brand-sub">Geography Map Learning Website</span>
+        </span>
+      </a>
+      <div class="nav-controls">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">Night Atlas</button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul id="mainNav" class="nav-links">
+          <li><a href="index.html" aria-current="page" class="active">Home</a></li>
+          <li><a href="world-atlas.html">World Map</a></li>
+          <li><a href="india-map.html">India Map</a></li>
+          <li><a href="quiz.html">Location Quizzes</a></li>
+          <li><a href="xml-catalogue.html">XML Atlas</a></li>
+          <li><a href="feedback.html">Study Form</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-flex">
+        <div class="hero-text">
+          <span class="hero-eyebrow">Interactive Cartography &amp; Map Study</span>
+          <h1 id="heroHeading">Master World &amp; Indian Geography with Static Maps, Labels, and Quizzes</h1>
+          <p>
+            GeoAtlas helps students learn continents, oceans, mountain ranges, rivers, and key physiographic
+            divisions using high-clarity static map images, toggleable geographical labels, interactive location
+            identification quizzes, and structured XML datasets.
+          </p>
+          <div class="hero-actions">
+            <a href="world-atlas.html" class="btn btn-primary">Explore World Map</a>
+            <a href="india-map.html" class="btn btn-secondary">Study India Map</a>
+            <a href="quiz.html" class="btn btn-outline">Take Location Quiz</a>
+          </div>
+        </div>
+        <figure class="hero-preview">
+          <img src="assets/maps/world-map.svg" alt="Static equirectangular world map preview showing continents and latitude lines" class="map-img">
+          <figcaption>Static Equirectangular World Atlas (with Equator, Tropics &amp; Graticule)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="modulesHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="modulesHeading">Learning Modules</h2>
+          <p class="section-subtitle">Six interconnected pages designed for visual map literacy and self-testing.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div>
+            <span class="badge badge-continent">Module 1</span>
+            <h3>World Map &amp; Labels</h3>
+            <p>Inspect continents, oceans, mountain ranges, and major rivers on a static equirectangular map with filterable geographical labels.</p>
+          </div>
+          <div class="card-meta">
+            <span>13 World Landmarks</span>
+            <a href="world-atlas.html" class="btn btn-sm btn-secondary">Open Map</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge badge-mountain">Module 2</span>
+            <h3>India Physical Map</h3>
+            <p>Study the Himalayas, Thar Desert, Ganga &amp; Brahmaputra basins, Deccan Plateau, Western Ghats, and island groups.</p>
+          </div>
+          <div class="card-meta">
+            <span>8 Indian Regions</span>
+            <a href="india-map.html" class="btn btn-sm btn-secondary">Open Map</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge badge-ocean">Module 3</span>
+            <h3>Location Identification Quizzes</h3>
+            <p>Test your map skills with both Pin-Click identification and Multiple-Choice pin challenges across World and India maps.</p>
+          </div>
+          <div class="card-meta">
+            <span>Score &amp; Streak Tracker</span>
+            <a href="quiz.html" class="btn btn-sm btn-primary">Start Quiz</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge badge-plateau">Module 4</span>
+            <h3>Structured XML Atlas</h3>
+            <p>Inspect and validate well-formed XML geographical data, view its hierarchical DOM tree, and filter records dynamically.</p>
+          </div>
+          <div class="card-meta">
+            <span>DOMParser Validator</span>
+            <a href="xml-catalogue.html" class="btn btn-sm btn-secondary">View XML</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge badge-river">Module 5</span>
+            <h3>Study Planner &amp; Feedback</h3>
+            <p>Submit custom map topic requests and generate a personalized weekly geography revision plan with validated HTML5 forms.</p>
+          </div>
+          <div class="card-meta">
+            <span>Live JS Validation</span>
+            <a href="feedback.html" class="btn btn-sm btn-secondary">Open Form</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="studyGuideHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="studyGuideHeading">How to Study Effectively with GeoAtlas</h2>
+          <p class="section-subtitle">Follow a structured four-step cartography learning workflow.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Recommended Study Sequence</h3>
+          <ol class="study-list">
+            <li><strong>Examine the Static Base Map:</strong> Observe coastlines, latitude circles (Equator, Tropics), and mountain relief.</li>
+            <li><strong>Toggle Category Labels:</strong> Filter by Continents, Mountains, or Rivers to isolate one geographical layer at a time.</li>
+            <li><strong>Switch to Blank Study Mode:</strong> Hide text labels and recall each location before hovering or clicking the pin.</li>
+            <li><strong>Complete Timed Quizzes:</strong> Score 80% or higher on both World and India location identification modes.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>Key Map Terminology</h3>
+          <dl class="definition-list">
+            <dt>Graticule</dt>
+            <dd>The network of latitude parallels and longitude meridians drawn on a map.</dd>
+            <dt>Equirectangular Projection</dt>
+            <dd>A map projection mapping meridians and parallels to equally spaced vertical and horizontal lines.</dd>
+            <dt>Physiographic Division</dt>
+            <dd>A region classified by shared landforms such as plateaus, alluvial plains, or fold mountains.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="summaryTableHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="summaryTableHeading">Atlas Coverage Summary</h2>
+          <p class="section-subtitle">Quick overview of geographical features catalogued across GeoAtlas.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <caption>GeoAtlas Curriculum &amp; Dataset Overview</caption>
+          <thead>
+            <tr>
+              <th>Atlas Region</th>
+              <th>Map Projection / Base</th>
+              <th>Feature Categories</th>
+              <th>Indexed Landmarks</th>
+              <th>Primary Learning Page</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Global World Atlas</td>
+              <td>Equirectangular (85°N to 65°S)</td>
+              <td>Continents, Oceans, Mountains, Rivers</td>
+              <td>13</td>
+              <td><a href="world-atlas.html">World Map &amp; Labels</a></td>
+            </tr>
+            <tr>
+              <td>India Physical Atlas</td>
+              <td>Geographic Grid (66°E–99°E, 5°N–38°N)</td>
+              <td>Mountains, Deserts, Rivers, Plateaus, Coastal, Islands</td>
+              <td>8</td>
+              <td><a href="india-map.html">India Physical Map</a></td>
+            </tr>
+            <tr>
+              <td>Interactive Quiz Bank</td>
+              <td>Combined World &amp; India Static Maps</td>
+              <td>Pin-Click &amp; Multiple-Choice Identification</td>
+              <td>21</td>
+              <td><a href="quiz.html">Location Quizzes</a></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total Structured Geographical Records Stored in <code>data/geography-data.xml</code></td>
+              <td colspan="2">21 Well-Formed XML Landmarks</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>GeoAtlas</h3>
+          <p>An educational Geography Map Learning Website featuring static cartographic maps, toggleable labels, quizzes, and XML data.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Site Pages</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home &amp; Overview</a></li>
+            <li><a href="world-atlas.html">World Map &amp; Labels</a></li>
+            <li><a href="india-map.html">India Physical Map</a></li>
+            <li><a href="quiz.html">Location Identification Quizzes</a></li>
+            <li><a href="xml-catalogue.html">XML Atlas &amp; Validator</a></li>
+            <li><a href="feedback.html">Study Planner &amp; Form</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Student Submission Details</h3>
+          <ul class="footer-links">
+            <li><strong>Student:</strong> Somya Gour</li>
+            <li><strong>Enrollment No:</strong> BTTC26O1127 (Roll 47)</li>
+            <li><strong>Topic:</strong> Geography Map Learning Website</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> GeoAtlas &mdash; Somya Gour (BTTC26O1127)</span>
+        <span>Built with Semantic HTML5, Flexbox CSS3, Vanilla JS &amp; Well-Formed XML</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

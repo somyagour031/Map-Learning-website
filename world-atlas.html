@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Map &amp; Geographical Labels | GeoAtlas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-map-page="world">
+  <header class="site-header">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">G</span>
+        <span>
+          GeoAtlas
+          <span class="brand-sub">Geography Map Learning Website</span>
+        </span>
+      </a>
+      <div class="nav-controls">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">Night Atlas</button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul id="mainNav" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="world-atlas.html" aria-current="page" class="active">World Map</a></li>
+          <li><a href="india-map.html">India Map</a></li>
+          <li><a href="quiz.html">Location Quizzes</a></li>
+          <li><a href="xml-catalogue.html">XML Atlas</a></li>
+          <li><a href="feedback.html">Study Form</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <h1>World Map &amp; Geographical Labels</h1>
+      <p>
+        Explore major continents, oceans, mountain ranges, and rivers on the static world map. Filter by feature
+        category, toggle labels off for blank-map practice, or click any pin to inspect its coordinates and facts.
+      </p>
+    </section>
+
+    <section class="toolbar-panel" aria-label="Map filter and label controls">
+      <div class="filter-group" id="categoryFilters" role="group" aria-label="Filter geographical features">
+        <button type="button" class="btn btn-sm btn-outline is-active" data-filter="All">All (13)</button>
+        <button type="button" class="btn btn-sm btn-outline" data-filter="Continent">Continents</button>
+        <button type="button" class="btn btn-sm btn-outline" data-filter="Ocean">Oceans</button>
+        <button type="button" class="btn btn-sm btn-outline" data-filter="Mountain">Mountains</button>
+        <button type="button" class="btn btn-sm btn-outline" data-filter="River">Rivers</button>
+      </div>
+
+      <div class="filter-group">
+        <button type="button" id="toggleLabelsBtn" class="btn btn-sm btn-secondary" aria-pressed="true">
+          Hide Labels (Blank Study)
+        </button>
+      </div>
+
+      <form class="search-box" id="mapSearchForm" role="search">
+        <label for="mapSearchInput" class="sr-only">Search world locations</label>
+        <input type="search" id="mapSearchInput" placeholder="Search landmark (e.g., Nile, Andes)...">
+      </form>
+    </section>
+
+    <section class="map-workspace section" aria-label="Interactive World Map Workspace">
+      <div class="map-stage">
+        <figure class="map-figure">
+          <div id="mapFrame" class="map-frame">
+            <img src="assets/maps/world-map.svg" alt="Static world map with continents, oceans, rivers, and mountains" class="map-img">
+            <div id="mapPinsLayer" aria-label="Geographical pins layer"></div>
+          </div>
+          <figcaption>
+            <span>Click any marker on the static map to view detailed facts.</span>
+            <span id="visibleCountLabel">Showing 13 landmarks</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <aside class="map-sidebar" aria-label="Landmark details and legend">
+        <article id="landmarkInspector" class="inspector-card" aria-live="polite">
+          <span class="badge badge-continent">Inspector Ready</span>
+          <h3>Select a Location Pin</h3>
+          <p>Click any pin on the map or any row in the reference table below to inspect its latitude, longitude, scale metric, and geographical significance.</p>
+          <ul class="study-list">
+            <li><strong>Tip:</strong> Use <em>Hide Labels</em> to practice recalling names without hints.</li>
+            <li><strong>Hover:</strong> Hovering over a hidden pin reveals its label momentarily.</li>
+          </ul>
+        </article>
+
+        <article class="inspector-card">
+          <h3>Map Symbol Legend</h3>
+          <ul class="legend-list">
+            <li><span class="legend-swatch" style="background:#1c7c54;"></span> Continent</li>
+            <li><span class="legend-swatch" style="background:#1565c0;"></span> Ocean</li>
+            <li><span class="legend-swatch" style="background:#a8431b;"></span> Mountain Range</li>
+            <li><span class="legend-swatch" style="background:#00838f;"></span> Major River</li>
+          </ul>
+        </article>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="worldTableHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="worldTableHeading">World Geographical Landmarks Reference Table</h2>
+          <p class="section-subtitle">Click any row to highlight and focus that location on the static map above.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <caption>Catalogued World Continents, Oceans, Mountains &amp; Rivers</caption>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Coordinates</th>
+              <th>Key Metric</th>
+              <th>Geographical Significance</th>
+            </tr>
+          </thead>
+          <tbody id="mapTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="6">Data synchronized with <code>data/geography-data.xml</code> (Region: REG-WORLD)</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>GeoAtlas</h3>
+          <p>Interactive Geography Map Learning Website with static maps, geographical labels, and quizzes.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="world-atlas.html">World Map</a></li>
+            <li><a href="india-map.html">India Map</a></li>
+            <li><a href="quiz.html">Location Quizzes</a></li>
+            <li><a href="xml-catalogue.html">XML Atlas</a></li>
+            <li><a href="feedback.html">Study Form</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Student Details</h3>
+          <ul class="footer-links">
+            <li>Somya Gour &mdash; BTTC26O1127</li>
+            <li>Serial No: 47</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> GeoAtlas &mdash; Somya Gour</span>
+        <span>World Atlas Module</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/atlas-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/map-explorer.js"></script>
+</body>
+</html>

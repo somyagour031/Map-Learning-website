@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>India Physical &amp; Landmarks Map | GeoAtlas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-map-page="india">
+  <header class="site-header">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">G</span>
+        <span>
+          GeoAtlas
+          <span class="brand-sub">Geography Map Learning Website</span>
+        </span>
+      </a>
+      <div class="nav-controls">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">Night Atlas</button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul id="mainNav" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="world-atlas.html">World Map</a></li>
+          <li><a href="india-map.html" aria-current="page" class="active">India Map</a></li>
+          <li><a href="quiz.html">Location Quizzes</a></li>
+          <li><a href="xml-catalogue.html">XML Atlas</a></li>
+          <li><a href="feedback.html">Study Form</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <h1>India Physical &amp; Key Landmarks Map</h1>
+      <p>
+        Study India's major physiographic divisions—from the Karakoram and Himalayas in the north to the Thar Desert,
+        Ganga-Brahmaputra river basins, Deccan Plateau, Western Ghats, Kanyakumari, and the Andaman &amp; Nicobar Islands.
+      </p>
+    </section>
+
+    <section class="toolbar-panel" aria-label="India map controls">
+      <div class="filter-group" id="categoryFilters" role="group" aria-label="Filter Indian geographical features">
+        <button type="button" class="btn btn-sm btn-outline is-active" data-filter="All">All (8)</button>
+        <button type="button" class="btn btn-sm btn-outline" data-filter="Mountain">Mountains</button>
+        <button type="button" class="btn btn-sm btn-outline" data-filter="River">Rivers</button>
+        <button type="button" class="btn btn-sm btn-outline" data-filter="Plateau">Plateaus</button>
+        <button type="button" class="btn btn-sm btn-outline" data-filter="Desert">Desert</button>
+        <button type="button" class="btn btn-sm btn-outline" data-filter="Coastal">Coastal &amp; Islands</button>
+      </div>
+
+      <div class="filter-group">
+        <button type="button" id="toggleLabelsBtn" class="btn btn-sm btn-secondary" aria-pressed="true">
+          Hide Labels (Blank Study)
+        </button>
+      </div>
+
+      <form class="search-box" id="mapSearchForm" role="search">
+        <label for="mapSearchInput" class="sr-only">Search India locations</label>
+        <input type="search" id="mapSearchInput" placeholder="Search India feature (e.g., Ganga, Deccan)...">
+      </form>
+    </section>
+
+    <section class="map-workspace section" aria-label="Interactive India Map Workspace">
+      <div class="map-stage">
+        <figure class="map-figure">
+          <div id="mapFrame" class="map-frame">
+            <img src="assets/maps/india-map.svg" alt="Static map of India showing rivers, mountain ranges, desert, plateau, and islands" class="map-img">
+            <div id="mapPinsLayer" aria-label="India geographical pins layer"></div>
+          </div>
+          <figcaption>
+            <span>Tropic of Cancer (23.5°N) bisects central India across 8 states.</span>
+            <span id="visibleCountLabel">Showing 8 landmarks</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <aside class="map-sidebar" aria-label="India landmark inspector and notes">
+        <article id="landmarkInspector" class="inspector-card" aria-live="polite">
+          <span class="badge badge-mountain">India Inspector</span>
+          <h3>Select an Indian Feature</h3>
+          <p>Click any pin on the India map or select a row in the table below to examine elevation, river length, and physiographic facts.</p>
+        </article>
+
+        <article class="inspector-card">
+          <h3>Six Physiographic Divisions of India</h3>
+          <ol class="study-list">
+            <li>The Himalayan Mountains</li>
+            <li>The Northern Plains (Indus-Ganga-Brahmaputra)</li>
+            <li>The Peninsular Plateau (Deccan &amp; Central Highlands)</li>
+            <li>The Indian Desert (Thar)</li>
+            <li>The Coastal Plains (Western &amp; Eastern)</li>
+            <li>The Islands (Lakshadweep &amp; Andaman-Nicobar)</li>
+          </ol>
+        </article>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="indiaTableHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="indiaTableHeading">India Physical Landmarks Reference Table</h2>
+          <p class="section-subtitle">Click a row to highlight its position on the static India map.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <caption>Catalogued Geographical Landmarks of India</caption>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Feature Name</th>
+              <th>Category</th>
+              <th>Coordinates</th>
+              <th>Key Metric</th>
+              <th>Significance</th>
+            </tr>
+          </thead>
+          <tbody id="mapTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="6">Data synchronized with <code>data/geography-data.xml</code> (Region: REG-INDIA)</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>GeoAtlas</h3>
+          <p>Interactive Geography Map Learning Website with static maps, geographical labels, and quizzes.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="world-atlas.html">World Map</a></li>
+            <li><a href="india-map.html">India Map</a></li>
+            <li><a href="quiz.html">Location Quizzes</a></li>
+            <li><a href="xml-catalogue.html">XML Atlas</a></li>
+            <li><a href="feedback.html">Study Form</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Student Details</h3>
+          <ul class="footer-links">
+            <li>Somya Gour &mdash; BTTC26O1127</li>
+            <li>Serial No: 47</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> GeoAtlas &mdash; Somya Gour</span>
+        <span>India Atlas Module</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/atlas-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/map-explorer.js"></script>
+</body>
+</html>

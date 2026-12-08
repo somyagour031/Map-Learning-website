@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location Identification Quizzes | GeoAtlas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">G</span>
+        <span>
+          GeoAtlas
+          <span class="brand-sub">Geography Map Learning Website</span>
+        </span>
+      </a>
+      <div class="nav-controls">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">Night Atlas</button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul id="mainNav" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="world-atlas.html">World Map</a></li>
+          <li><a href="india-map.html">India Map</a></li>
+          <li><a href="quiz.html" aria-current="page" class="active">Location Quizzes</a></li>
+          <li><a href="xml-catalogue.html">XML Atlas</a></li>
+          <li><a href="feedback.html">Study Form</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <h1>Location Identification Quizzes</h1>
+      <p>
+        Challenge your spatial memory on static World and India maps! Choose either <strong>Pin-Click Mode</strong>
+        (find and click the target location pin on the map) or <strong>Multiple-Choice Pin Mode</strong>
+        (identify the pulsing marker highlighted on the map).
+      </p>
+    </section>
+
+    <section class="toolbar-panel" aria-label="Quiz configuration form">
+      <form id="quizConfigForm" class="filter-group" style="width:100%; justify-content:space-between;">
+        <div class="filter-group">
+          <label for="quizRegionSelect" style="margin:0;">Map Region:</label>
+          <select id="quizRegionSelect" style="width:auto;">
+            <option value="world">World Map (10 Questions)</option>
+            <option value="india">India Map (8 Questions)</option>
+          </select>
+
+          <label for="quizModeSelect" style="margin:0 0 0 0.5rem;">Quiz Mode:</label>
+          <select id="quizModeSelect" style="width:auto;">
+            <option value="pin-click">Pin-Click Identification</option>
+            <option value="multiple-choice">Multiple-Choice Highlight</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <button type="submit" id="startQuizBtn" class="btn btn-primary">Start / Restart Quiz</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="quiz-stats" aria-label="Live quiz telemetry">
+      <div class="stat-pill">
+        <span class="stat-label">Question</span>
+        <span class="stat-value" id="quizProgressText">1 / 10</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="quizScoreText">0</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Streak</span>
+        <span class="stat-value" id="quizStreakText">0</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Elapsed Time</span>
+        <span class="stat-value" id="quizTimerText">00:00</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Best Score</span>
+        <span class="stat-value" id="quizBestText">0%</span>
+      </div>
+    </section>
+
+    <section class="map-workspace section" aria-label="Interactive quiz stage">
+      <div class="map-stage">
+        <figure class="map-figure">
+          <div id="quizMapFrame" class="map-frame quiz-labels-off">
+            <img id="quizMapImage" src="assets/maps/world-map.svg" alt="Static quiz map without text labels" class="map-img">
+            <div id="quizPinsLayer" aria-label="Quiz target pins"></div>
+          </div>
+          <figcaption>
+            <span id="quizMapCaption">Static quiz map in blank study mode (labels hidden during challenge).</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <aside class="map-sidebar">
+        <article class="inspector-card" aria-live="polite">
+          <span class="badge badge-ocean" id="quizModeBadge">Pin-Click Mode</span>
+          <h2 id="quizPromptHeading" style="font-family:var(--font-serif); margin:0.5rem 0 0.4rem; font-size:1.25rem;">
+            Locate: Loading...
+          </h2>
+          <p id="quizHintText" style="margin-bottom:0.5rem;">Click the matching pin on the map.</p>
+
+          <div class="progress-track" aria-label="Quiz progress">
+            <div id="quizProgressBar" class="progress-fill"></div>
+          </div>
+
+          <div id="quizOptionsContainer" class="quiz-options"></div>
+
+          <div id="quizFeedback" class="feedback-banner" style="display:none;"></div>
+
+          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" id="quizHintBtn" class="btn btn-sm btn-outline">Show Coordinate Hint</button>
+            <button type="button" id="nextQuestionBtn" class="btn btn-sm btn-secondary" style="display:none;">Next Question</button>
+          </div>
+        </article>
+
+        <article class="inspector-card">
+          <h3>Quiz Rules</h3>
+          <ul class="study-list">
+            <li>Each correct answer awards <strong>+10 points</strong>.</li>
+            <li>Answering without using a hint builds your streak.</li>
+            <li>Your best percentage per map is saved automatically in browser storage.</li>
+          </ul>
+        </article>
+      </aside>
+    </section>
+
+    <section id="quizSummarySection" class="section" style="display:none;" aria-labelledby="quizSummaryHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="quizSummaryHeading">Quiz Results &amp; Answer Breakdown</h2>
+          <p id="quizSummaryMessage" class="section-subtitle"></p>
+        </div>
+        <button type="button" id="retakeQuizBtn" class="btn btn-primary">Play Again</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <caption>Detailed Question-by-Question Quiz Review</caption>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Target Location</th>
+              <th>Category</th>
+              <th>Your Answer</th>
+              <th>Result</th>
+              <th>Coordinates</th>
+            </tr>
+          </thead>
+          <tbody id="quizReviewBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>GeoAtlas</h3>
+          <p>Interactive Geography Map Learning Website with static maps, geographical labels, and quizzes.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="world-atlas.html">World Map</a></li>
+            <li><a href="india-map.html">India Map</a></li>
+            <li><a href="quiz.html">Location Quizzes</a></li>
+            <li><a href="xml-catalogue.html">XML Atlas</a></li>
+            <li><a href="feedback.html">Study Form</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Student Details</h3>
+          <ul class="footer-links">
+            <li>Somya Gour &mdash; BTTC26O1127</li>
+            <li>Serial No: 47</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> GeoAtlas &mdash; Somya Gour</span>
+        <span>Location Identification Quiz Module</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/atlas-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

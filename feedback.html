@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner &amp; Feedback Form | GeoAtlas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">G</span>
+        <span>
+          GeoAtlas
+          <span class="brand-sub">Geography Map Learning Website</span>
+        </span>
+      </a>
+      <div class="nav-controls">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">Night Atlas</button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul id="mainNav" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="world-atlas.html">World Map</a></li>
+          <li><a href="india-map.html">India Map</a></li>
+          <li><a href="quiz.html">Location Quizzes</a></li>
+          <li><a href="xml-catalogue.html">XML Atlas</a></li>
+          <li><a href="feedback.html" aria-current="page" class="active">Study Form</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <h1>Geography Study Planner &amp; Map Feedback Form</h1>
+      <p>
+        Create a customized weekly map study plan or suggest new static maps and quiz locations. All fields below use
+        real-time JavaScript form validation and DOM manipulation before generating your study schedule.
+      </p>
+    </section>
+
+    <section class="map-workspace section" aria-label="Study form and dynamic summary">
+      <div class="map-stage" style="padding:0; border:none; background:transparent; box-shadow:none;">
+        <form id="studyPlanForm" class="form-card" novalidate>
+          <fieldset>
+            <legend>Student Identification</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentName">Full Name *</label>
+                <input type="text" id="studentName" name="studentName" placeholder="e.g., Somya Gour" required>
+                <span class="field-error" id="studentNameError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="enrollmentId">Enrollment / Roll ID *</label>
+                <input type="text" id="enrollmentId" name="enrollmentId" placeholder="e.g., BTTC26O1127" required>
+                <span class="helper-text">Alphanumeric ID (6–15 characters, no spaces).</span>
+                <span class="field-error" id="enrollmentIdError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentEmail">Email Address *</label>
+                <input type="email" id="studentEmail" name="studentEmail" placeholder="e.g., somya@example.edu" required>
+                <span class="field-error" id="studentEmailError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="weeklyHours">Weekly Study Hours (1–20) *</label>
+                <input type="number" id="weeklyHours" name="weeklyHours" min="1" max="20" placeholder="e.g., 5" required>
+                <span class="field-error" id="weeklyHoursError" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Map Learning Preferences</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="focusRegion">Primary Map Focus *</label>
+                <select id="focusRegion" name="focusRegion" required>
+                  <option value="">-- Choose a Map Region --</option>
+                  <option value="World Continents & Oceans">World Continents &amp; Oceans</option>
+                  <option value="World Mountains & Rivers">World Mountains &amp; Rivers</option>
+                  <option value="India Physical Divisions">India Physical Divisions</option>
+                  <option value="Combined World & India Quiz Prep">Combined World &amp; India Quiz Prep</option>
+                </select>
+                <span class="field-error" id="focusRegionError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label>Preferred Difficulty Level *</label>
+                <div class="choice-group" role="radiogroup" aria-label="Preferred Difficulty Level">
+                  <label class="choice-label"><input type="radio" name="difficulty" value="Beginner"> Beginner</label>
+                  <label class="choice-label"><input type="radio" name="difficulty" value="Intermediate"> Intermediate</label>
+                  <label class="choice-label"><input type="radio" name="difficulty" value="Advanced"> Advanced</label>
+                </div>
+                <span class="field-error" id="difficultyError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Features to Include in Your Plan (select at least one) *</label>
+              <div class="choice-group">
+                <label class="choice-label"><input type="checkbox" name="studyFeatures" value="Static Map Labeling"> Static Map Labeling</label>
+                <label class="choice-label"><input type="checkbox" name="studyFeatures" value="Blank Map Recall"> Blank Map Recall</label>
+                <label class="choice-label"><input type="checkbox" name="studyFeatures" value="Timed Pin Quizzes"> Timed Pin Quizzes</label>
+                <label class="choice-label"><input type="checkbox" name="studyFeatures" value="XML Fact Sheets"> XML Fact Sheets</label>
+              </div>
+              <span class="field-error" id="studyFeaturesError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="notesInput">Map Feedback / Locations to Add (min 15 characters) *</label>
+              <textarea id="notesInput" name="notesInput" rows="4" maxlength="300" placeholder="Share map topics, rivers, mountain passes, or quiz ideas you would like to study..."></textarea>
+              <div style="display:flex; justify-content:space-between; gap:1rem;">
+                <span class="field-error" id="notesInputError" aria-live="polite"></span>
+                <span class="helper-text" id="charCountLabel">0 / 300 characters</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">Validate &amp; Generate Study Plan</button>
+            <button type="reset" id="resetFormBtn" class="btn btn-outline">Reset Form</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="map-sidebar" aria-label="Validation checklist and generated study plan">
+        <article class="inspector-card">
+          <h3>Validation Rules Checked</h3>
+          <ul class="study-list">
+            <li>Name must contain at least 2 alphabetic characters.</li>
+            <li>Enrollment ID must match 6–15 alphanumeric characters.</li>
+            <li>Email must follow valid <code>name@domain.tld</code> syntax.</li>
+            <li>Weekly study hours must be between 1 and 20.</li>
+            <li>Region, difficulty, at least 1 feature, and 15+ comment characters required.</li>
+          </ul>
+        </article>
+
+        <article id="planOutputCard" class="inspector-card" aria-live="polite" style="display:none;">
+          <span class="badge badge-continent">Plan Generated</span>
+          <h3 style="margin-top:0.5rem;">Your Personalized Study Plan</h3>
+          <div id="planOutputBody"></div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>GeoAtlas</h3>
+          <p>Interactive Geography Map Learning Website with static maps, geographical labels, and quizzes.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="world-atlas.html">World Map</a></li>
+            <li><a href="india-map.html">India Map</a></li>
+            <li><a href="quiz.html">Location Quizzes</a></li>
+            <li><a href="xml-catalogue.html">XML Atlas</a></li>
+            <li><a href="feedback.html">Study Form</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Student Details</h3>
+          <ul class="footer-links">
+            <li>Somya Gour &mdash; BTTC26O1127</li>
+            <li>Serial No: 47</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> GeoAtlas &mdash; Somya Gour</span>
+        <span>Form Validation &amp; Study Planner Module</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/validation.js"></script>
+</body>
+</html>

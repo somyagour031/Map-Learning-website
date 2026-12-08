@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structured XML Atlas &amp; Validator | GeoAtlas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">G</span>
+        <span>
+          GeoAtlas
+          <span class="brand-sub">Geography Map Learning Website</span>
+        </span>
+      </a>
+      <div class="nav-controls">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle color theme">Night Atlas</button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul id="mainNav" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="world-atlas.html">World Map</a></li>
+          <li><a href="india-map.html">India Map</a></li>
+          <li><a href="quiz.html">Location Quizzes</a></li>
+          <li><a href="xml-catalogue.html" aria-current="page" class="active">XML Atlas</a></li>
+          <li><a href="feedback.html">Study Form</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <h1>Structured XML Atlas &amp; Well-Formedness Demonstrator</h1>
+      <p>
+        This page loads <a href="data/geography-data.xml"><code>data/geography-data.xml</code></a>, parses it using the
+        browser's <code>DOMParser</code>, proves well-formedness (single root <code>&lt;geographyAtlas&gt;</code>, properly
+        nested &amp; closed tags, escaped entities, quoted attributes), and dynamically populates the landmark catalogue.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="xmlStatusHeading">
+      <div id="xmlValidationBanner" class="feedback-banner is-success" aria-live="polite">
+        <strong id="xmlStatusHeading">Checking XML Structure...</strong>
+        <p id="xmlStatusDetail" style="margin:0.25rem 0 0;"></p>
+      </div>
+    </section>
+
+    <section class="section xml-layout" aria-label="XML Source and DOM Tree Comparison">
+      <article class="xml-panel">
+        <div class="section-header">
+          <div>
+            <h2>Raw XML Document</h2>
+            <p class="section-subtitle">Source from <code>data/geography-data.xml</code></p>
+          </div>
+          <span class="badge badge-continent">UTF-8 / XML 1.0</span>
+        </div>
+        <pre id="xmlRawSource" class="xml-code-box" tabindex="0" aria-label="Raw XML source code"></pre>
+      </article>
+
+      <article class="xml-panel">
+        <div class="section-header">
+          <div>
+            <h2>Parsed XML DOM Tree</h2>
+            <p class="section-subtitle">Interactive element &amp; attribute hierarchy</p>
+          </div>
+          <span class="badge badge-ocean" id="xmlNodeCountBadge">0 Nodes</span>
+        </div>
+        <div id="xmlTreeView" class="xml-tree" aria-label="Parsed XML DOM tree"></div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="xmlTableHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="xmlTableHeading">Dynamically Rendered XML Landmark Records</h2>
+          <p class="section-subtitle">Extracted via XML DOM traversal (<code>getElementsByTagName("landmark")</code>).</p>
+        </div>
+        <div class="filter-group">
+          <label for="xmlRegionFilter" class="sr-only">Filter XML region</label>
+          <select id="xmlRegionFilter" style="width:auto;">
+            <option value="ALL">All Regions (World + India)</option>
+            <option value="REG-WORLD">World (REG-WORLD)</option>
+            <option value="REG-INDIA">India (REG-INDIA)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <caption>Parsed Geographical Landmarks from XML</caption>
+          <thead>
+            <tr>
+              <th>Region ID</th>
+              <th>Landmark ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Difficulty</th>
+              <th>Coordinates</th>
+              <th>Metric</th>
+            </tr>
+          </thead>
+          <tbody id="xmlTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="xmlTesterHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="xmlTesterHeading">Interactive XML Well-Formedness Tester</h2>
+          <p class="section-subtitle">Test valid vs. malformed XML syntax to verify well-formedness rules live.</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="filter-group" style="margin-bottom:0.85rem;">
+          <button type="button" id="loadSampleValidXml" class="btn btn-sm btn-secondary">Load Valid XML Snippet</button>
+          <button type="button" id="loadSampleBrokenXml" class="btn btn-sm btn-outline">Load Malformed XML Example</button>
+          <button type="button" id="validateCustomXmlBtn" class="btn btn-sm btn-primary">Validate XML Now</button>
+        </div>
+        <label for="customXmlInput">XML Snippet Input</label>
+        <textarea id="customXmlInput" class="xml-editor-textarea" spellcheck="false"></textarea>
+        <div id="customXmlResult" class="feedback-banner" style="display:none;" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>GeoAtlas</h3>
+          <p>Interactive Geography Map Learning Website with static maps, geographical labels, and quizzes.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="world-atlas.html">World Map</a></li>
+            <li><a href="india-map.html">India Map</a></li>
+            <li><a href="quiz.html">Location Quizzes</a></li>
+            <li><a href="xml-catalogue.html">XML Atlas</a></li>
+            <li><a href="feedback.html">Study Form</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Student Details</h3>
+          <ul class="footer-links">
+            <li>Somya Gour &mdash; BTTC26O1127</li>
+            <li>Serial No: 47</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> GeoAtlas &mdash; Somya Gour</span>
+        <span>XML Structure &amp; Validation Module</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/atlas-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/xml-viewer.js"></script>
+</body>
+</html>
